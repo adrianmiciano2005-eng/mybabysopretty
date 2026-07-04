@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Jasmine 🍓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --cream: #FFF6EF;
+    --red: #E63950;
+    --deep-red: #A31E32;
+    --pink: #FFD9DE;
+    --gold: #F2B441;
+    --ink: #3A1620;
+    --white: #FFFFFF;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{ color: inherit; }
+
+  .float-field{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floatie{
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.35;
+    animation: drift linear infinite;
+    will-change: transform;
+  }
+  @keyframes drift{
+    0%{ transform: translateY(110vh) rotate(0deg); }
+    100%{ transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  section{ position: relative; z-index: 1; }
+
+  .hero{
+    min-height: 100svh;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 32px 20px;
+  }
+  .eyebrow{
+    font-family:'Fredoka', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: var(--red);
+    background: var(--pink);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 9vw, 5.4rem);
+    line-height: 1.02;
+    margin: 0;
+    color: var(--deep-red);
+    font-weight: 700;
+    text-shadow: 3px 3px 0 var(--pink);
+  }
+  .hero .name{
+    color: var(--red);
+    display: inline-block;
+    position: relative;
+  }
+  .hero p.sub{
+    margin-top: 20px;
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    max-width: 480px;
+    color: var(--ink);
+    opacity: 0.85;
+  }
+  .scroll-cue{
+    margin-top: 56px;
+    font-size: 14px;
+    color: var(--deep-red);
+    opacity: 0.7;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    gap:6px;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(8px); }
+  }
+
+  .section-inner{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 90px 24px;
+  }
+  .section-title{
+    text-align:center;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--deep-red);
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+  .section-kicker{
+    text-align:center;
+    color: var(--red);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-note{
+    text-align:center;
+    max-width: 480px;
+    margin: 0 auto 46px;
+    opacity: 0.75;
+    font-size: 1rem;
+  }
+
+  .countdown-wrap{
+    display:flex;
+    gap: 16px;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+  .count-card{
+    background: var(--white);
+    border: 3px solid var(--red);
+    border-radius: 20px;
+    padding: 22px 18px;
+    min-width: 108px;
+    text-align:center;
+    box-shadow: 6px 6px 0 var(--pink);
+    transition: transform 0.2s ease;
+  }
+  .count-card:hover{ transform: translateY(-4px) rotate(-1deg); }
+  .count-num{
+    font-family:'Fredoka', sans-serif;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    color: var(--deep-red);
+    font-weight: 700;
+    line-height:1;
+  }
+  .count-label{
+    margin-top: 8px;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .countdown-done{
+    text-align:center;
+    font-family:'Fredoka', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: var(--deep-red);
+    display:none;
+  }
+
+  .gallery{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 28px 22px;
+    justify-content:center;
+    padding-top: 10px;
+  }
+  .polaroid{
+    background: var(--white);
+    padding: 14px 14px 46px;
+    box-shadow: 0 10px 24px rgba(163,30,50,0.18);
+    width: 210px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+  .polaroid:nth-child(odd){ transform: rotate(-4deg); }
+  .polaroid:nth-child(even){ transform: rotate(3deg); }
+  .polaroid:hover{
+    transform: scale(1.06) rotate(0deg);
+    box-shadow: 0 18px 30px rgba(163,30,50,0.28);
+    z-index: 5;
+  }
+  .polaroid .frame{
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--white);
+    font-size: 13px;
+    text-align:center;
+    padding: 10px;
+  }
+  .polaroid .cap{
+    position:absolute;
+    bottom: 12px; left: 0; right:0;
+    text-align:center;
+    font-family:'Caveat', cursive;
+    font-size: 19px;
+    color: var(--deep-red);
+  }
+
+  .lightbox{
+    position: fixed; inset:0;
+    background: rgba(58,22,32,0.82);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index: 50;
+    padding: 24px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox-inner{
+    background: var(--white);
+    padding: 18px 18px 34px;
+    max-width: min(520px, 90vw);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .lightbox-inner .frame{
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-size: cover;
+    background-position:center;
+    border-radius:4px;
+  }
+  .lightbox-cap{
+    text-align:center;
+    font-family:'Caveat', cursive;
+    font-size: 24px;
+    color: var(--deep-red);
+    margin-top: 10px;
+  }
+  .lightbox-close{
+    display:block;
+    margin: 18px auto 0;
+    background: var(--red);
+    color: white;
+    border:none;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .letter-stage{
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+  }
+  .envelope-wrap{
+    perspective: 1400px;
+    width: min(360px, 84vw);
+    cursor: pointer;
+  }
+  .envelope{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/2;
+  }
+  .env-back{
+    position:absolute; inset:0;
+    background: var(--red);
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(163,30,50,0.35);
+  }
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height: 55%;
+    background: var(--deep-red);
+    clip-path: polygon(0 0, 100% 0, 50% 85%);
+    transform-origin: top;
+    transition: transform 0.7s cubic-bezier(.6,-0.2,.35,1.4);
+    border-radius: 10px 10px 0 0;
+    z-index: 3;
+  }
+  .envelope.open .env-flap{
+    transform: rotateX(180deg);
+  }
+  .env-pocket{
+    position:absolute; inset:0;
+    background: var(--red);
+    clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+  }
+  .seal{
+    position:absolute;
+    top: 50%; left:50%;
+    transform: translate(-50%,-50%);
+    width: 58px; height:58px;
+    background: var(--gold);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 24px;
+    z-index: 4;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .envelope.open .seal{
+    opacity: 0;
+    transform: translate(-50%,-50%) scale(0.4);
+  }
+  .letter-paper{
+    position:absolute;
+    left: 50%;
+    top: 12%;
+    transform: translateX(-50%) translateY(0);
+    width: 88%;
+    background: #FFFDF8;
+    border-radius: 6px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+    padding: 26px 22px;
+    z-index: 1;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease 0.35s, opacity 0.6s ease 0.35s, transform 0.9s ease 0.35s;
+  }
+  .envelope.open .letter-paper{
+    z-index: 6;
+    max-height: 2500px;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-38%);
+  }
+  .letter-paper p{
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 10px;
+    white-space: pre-wrap;
+  }
+  .letter-hint{
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--red);
+    opacity: 0.8;
+    text-align:center;
+  }
+  .envelope.open ~ .letter-hint{ opacity: 0; }
+
+  footer{
+    text-align:center;
+    padding: 50px 20px 70px;
+    font-size: 13px;
+    color: var(--deep-red);
+    opacity: 0.55;
+  }
+</style>
+</head>
+<body>
+
+<div class="float-field" id="floatField"></div>
+
+<section class="hero">
+  <div class="eyebrow">a very important website</div>
+  <h1>Happy Birthday,<br><span class="name">Jasmine</span> 🍓</h1>
+  <p class="sub">My wifey. My baby. My favorite person to annoy on purpose. This whole site exists because you deserve way more than one day of celebrating — but we'll start here.</p>
+  <div class="scroll-cue">
+    <span>scroll down, birthday girl</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<section id="countdown-section">
+  <div class="section-inner">
+    <div class="section-kicker">t-minus</div>
+    <h2 class="section-title">Until the world gets a little sweeter</h2>
+    <p class="section-note">(Yes I'm counting down to your birthday like it's a rocket launch. It kind of is.)</p>
+    <div class="countdown-wrap" id="countdownWrap">
+      <div class="count-card"><div class="count-num" id="cd-days">00</div><div class="count-label">sleeps</div></div>
+      <div class="count-card"><div class="count-num" id="cd-hours">00</div><div class="count-label">hours</div></div>
+      <div class="count-card"><div class="count-num" id="cd-mins">00</div><div class="count-label">minutes</div></div>
+      <div class="count-card"><div class="count-num" id="cd-secs">00</div><div class="count-label">seconds</div></div>
+    </div>
+    <div class="countdown-done" id="countdownDone">It's your day. Go be celebrated. 🍓👑</div>
+  </div>
+</section>
+
+<section id="gallery-section">
+  <div class="section-inner">
+    <div class="section-kicker">exhibit a</div>
+    <h2 class="section-title">Proof you're the cutest human alive</h2>
+    <p class="section-note">Tap any photo for a closer look.</p>
+    <div class="gallery" id="galleryWrap"></div>
+  </div>
+</section>
+
+<section id="letter-section">
+  <div class="section-inner letter-stage">
+    <div class="section-kicker">for your eyes only</div>
+    <h2 class="section-title">One more thing</h2>
+    <p class="section-note">Click the seal to open it.</p>
+
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="letter-paper" id="letterPaper"></div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <div class="seal" id="seal">💌</div>
+      </div>
+    </div>
+    <div class="letter-hint">tap the envelope</div>
+  </div>
+</section>
+
+<footer>made with love for my wifey 🍓</footer>
+
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <div class="frame" id="lightboxFrame"></div>
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button class="lightbox-close" id="lightboxClose">close</button>
+  </div>
+</div>
+
+<script>
+
+const BIRTHDAY_DATE = new Date("2026-07-05T00:00:00");
+
+const PHOTOS = [
+  { img: "1.jfif" },
+  { img: "2.jfif" },
+  { img: "3.jfif"},
+  { img: "4.jfif" },
+  { img: "5.jfif" },
+  { img: "6.jfif" },
+];
+
+
+const LETTER_TEXT = `My Wifey,
+
+My Crybaby,
+
+Happy Birthday, my wifey. ❤️
+
+As your birthday gets closer, I've been thinking about what I wanted to say. I realized that no matter how many words I write, they'll never be enough to express how much you truly mean to me. But I hope this letter lets you know just a little of what's in my heart.
+
+Thank you for being one of the best parts of my life. Thank you for your love, your patience, your kindness, and for staying by my side through the good days and the difficult ones. Every moment with you has become a memory that I treasure, whether we're laughing together, talking for hours, or simply enjoying each other's company.
+
+You make my world brighter in ways you probably don't even realize. Your smile gives me peace, your voice brings me comfort, and your presence makes ordinary days feel special. I'm so grateful that I get to call you mine.
+
+On your birthday, I don't just want to celebrate another year of your life—I want to celebrate the amazing person you are. You deserve all the happiness, love, success, and countless blessings that life has to offer. I hope this new chapter brings you closer to your dreams, fills your heart with joy, and reminds you every day of how loved and appreciated you are.
+
+I know we aren't perfect, and we've had our own ups and downs, but every challenge has only made me more certain that you're someone worth choosing every single day. Thank you for believing in us and for giving me reasons to become a better person.
+
+As we continue our journey together, I promise to keep loving you with honesty, respect, and all my heart. I'll continue supporting your dreams, celebrating your victories, and standing beside you whenever life gets difficult. I want to keep making memories with you—more adventures, more laughter, more late-night conversations, and more birthdays together.
+
+I hope that when you read this, you feel just how deeply you are loved. Not only today, but every single day.
+
+Happy Birthday once again, my love. Thank you for being you. Thank you for letting me be a part of your life.
+
+I love you more than words can ever explain.
+
+Yours always,
+Adi`;
+
+
+(function initFloaties(){
+  const field = document.getElementById('floatField');
+  const glyphs = ['🍓','💗','✨'];
+  const count = window.innerWidth < 600 ? 10 : 18;
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className = 'floatie';
+    el.textContent = glyphs[i % glyphs.length];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (14 + Math.random()*18) + 'px';
+    el.style.animationDuration = (10 + Math.random()*14) + 's';
+    el.style.animationDelay = (Math.random()*14) + 's';
+    field.appendChild(el);
+  }
+})();
+
+
+(function initCountdown(){
+  const els = {
+    days: document.getElementById('cd-days'),
+    hours: document.getElementById('cd-hours'),
+    mins: document.getElementById('cd-mins'),
+    secs: document.getElementById('cd-secs'),
+  };
+  const wrap = document.getElementById('countdownWrap');
+  const done = document.getElementById('countdownDone');
+
+  function tick(){
+    const now = new Date();
+    let diff = BIRTHDAY_DATE - now;
+    if(diff <= 0){
+      wrap.style.display = 'none';
+      done.style.display = 'block';
+      return;
+    }
+    const s = Math.floor(diff/1000);
+    els.days.textContent = String(Math.floor(s/86400)).padStart(2,'0');
+    els.hours.textContent = String(Math.floor((s%86400)/3600)).padStart(2,'0');
+    els.mins.textContent = String(Math.floor((s%3600)/60)).padStart(2,'0');
+    els.secs.textContent = String(s%60).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+
+(function initGallery(){
+  const wrap = document.getElementById('galleryWrap');
+  const lightbox = document.getElementById('lightbox');
+  const lbFrame = document.getElementById('lightboxFrame');
+  const lbCap = document.getElementById('lightboxCap');
+
+  PHOTOS.forEach(photo => {
+    const card = document.createElement('div');
+    card.className = 'polaroid';
+
+    const frame = document.createElement('div');
+    frame.className = 'frame';
+    if(photo.img){
+      frame.style.backgroundImage = `url("${photo.img}")`;
+    } else {
+      frame.style.background = 'linear-gradient(135deg, var(--pink), var(--red))';
+      frame.textContent = '📷 add photo';
+    }
+
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.textContent = photo.cap || '';
+
+    card.appendChild(frame);
+    card.appendChild(cap);
+    card.addEventListener('click', () => {
+      lbFrame.style.background = photo.img
+        ? `url("${photo.img}") center/cover`
+        : 'linear-gradient(135deg, var(--pink), var(--red))';
+      lbFrame.textContent = photo.img ? '' : '📷 add photo';
+      lbFrame.style.display = 'flex';
+      lbFrame.style.alignItems = 'center';
+      lbFrame.style.justifyContent = 'center';
+      lbFrame.style.color = 'white';
+      lbCap.textContent = photo.cap || '';
+      lightbox.classList.add('open');
+    });
+
+    wrap.appendChild(card);
+  });
+
+  document.getElementById('lightboxClose').addEventListener('click', () => {
+    lightbox.classList.remove('open');
+  });
+  lightbox.addEventListener('click', (e) => {
+    if(e.target === lightbox) lightbox.classList.remove('open');
+  });
+})();
+
+
+(function initEnvelope(){
+  const envelope = document.getElementById('envelope');
+  const wrap = document.getElementById('envelopeWrap');
+  const paper = document.getElementById('letterPaper');
+
+  LETTER_TEXT.split('\n\n').forEach(paragraph => {
+    const p = document.createElement('p');
+    p.textContent = paragraph;
+    paper.appendChild(p);
+  });
+
+  wrap.addEventListener('click', () => {
+    envelope.classList.toggle('open');
+  });
+})();
+</script>
+
+</body>
+</html>
